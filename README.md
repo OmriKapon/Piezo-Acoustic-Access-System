@@ -114,6 +114,6 @@ chord-based detection is not yet re-validated end-to-end.)
 
 ## Built with
 
-Arduino Uno (or compatible) · C++ / Arduino IDE · 4× piezo disc elements
+Arduino Uno  · C++ / Arduino IDE · 4× piezo disc elements
 · 1MΩ pull-down resistors · 5.1V zener diodes · LEDs + buzzer for
 feedback
