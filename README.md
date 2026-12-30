@@ -91,20 +91,15 @@ though precise threshold calibration remains essential to mitigate false counts 
 
 The firmware runs as a simple state machine with three modes:
 
-- `R` — normal run mode
-- `C` — calibration mode: streams raw ADC values (only printed on
+- `RUN` — normal run mode
+- `CALIBRATION` — calibration mode: streams raw ADC values (only printed on
   change) to pick a strike threshold and check for cross-talk
-- `E` — enrollment mode: collects N correct-code entries and computes
+- `ENROLLMENT` — enrollment mode: collects N correct-code entries and computes
   the timing mean/stdev used by the soft gate
 
 ## Validation
 
-Tested against three cases: wrong code (always denied, regardless of
-timing), correct code at natural rhythm (clean grant), and correct code
-at a deliberately altered rhythm (granted, with the timing-anomaly flag
-raised) — confirming the hard gate and soft gate behave independently as
-designed. (These runs validated the per-pin digit-mapping version;
-chord-based detection is not yet re-validated end-to-end.)
+Validation status: The timing-based soft gate and the original per-pin digit detection were validated independently. The chord-based detection logic has been implemented, including independent per-sensor state tracking, but full end-to-end validation of the chorded input method is still pending.
 
 ## Possible extensions
 
